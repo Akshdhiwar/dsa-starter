@@ -3,9 +3,19 @@
  * https://leetcode.com/problems/permutation-in-string/
  * Topic: Sliding Window  >  Pattern: Fixed-Size Window
  *
- * Return true if s2 contains a permutation of s1 as a substring.
+ * Problem:
+ *   Return true if s2 contains a permutation of s1 as a substring.
  *
- * Constraints: 1 <= s1.length, s2.length <= 10^4, lowercase English letters only.
+ * Example 1:
+ *   Input:  s1 = "ab", s2 = "eidbaooo"
+ *   Output: true
+ *
+ * Example 2:
+ *   Input:  s1 = "ab", s2 = "eidboaoo"
+ *   Output: false
+ *
+ * Constraints:
+ *   1 <= s1.length, s2.length <= 10^4, lowercase English letters only.
  */
 
 #include <bits/stdc++.h>
@@ -19,40 +29,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -60,13 +38,13 @@ int main() {
         string s1 = "ab";
         string s2 = "eidbaooo";
         bool expected = true;
-        check<bool>(1, sol.checkInclusion(s1, s2), expected, false);
+        check<bool>(1, sol.checkInclusion(s1, s2), expected);
     }
     {  // Test 2
         string s1 = "ab";
         string s2 = "eidboaoo";
         bool expected = false;
-        check<bool>(2, sol.checkInclusion(s1, s2), expected, false);
+        check<bool>(2, sol.checkInclusion(s1, s2), expected);
     }
     summary();
     return 0;

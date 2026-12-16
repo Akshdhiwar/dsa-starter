@@ -3,97 +3,122 @@
  * https://leetcode.com/problems/climbing-stairs/
  * Topic: Dynamic Programming  >  Pattern: 1D DP — Linear Recurrence
  *
- * You are climbing a staircase that takes n steps to reach the top. Each time
- * you can climb 1 or 2 steps. In how many distinct ways can you climb to the
- * top?
+ * Problem:
+ *   You are climbing a staircase that takes n steps to reach the top. Each time you can climb
+ *   1 or 2 steps. In how many distinct ways can you climb to the top?
  *
- * Constraints: 1 <= n <= 45
+ * Example 1:
+ *   Input:  n = 2
+ *   Output: 2
+ *
+ * Example 2:
+ *   Input:  n = 3
+ *   Output: 3
+ *
+ * Example 3:
+ *   Input:  n = 5
+ *   Output: 8
+ *
+ * Constraints:
+ *   1 <= n <= 45
  */
 
 #include <bits/stdc++.h>
 using namespace std;
 
-class Solution {
+// 1. Recursion: plain recursion
+class RecursionSolution {
 public:
+    int climbStairs(int n) {
+        // TODO: write your logic here
+        return {};
+    }
+};
+
+// 2. Memoization: recursion + cache (top-down)
+class MemoizationSolution {
+public:
+  int check(int n, vector<int> &dp) {
+
+    for (int i : dp) {
+      cout << i << " ";
+    }
+    cout << endl;
+
+    if (n < 0)
+      return 0;
+
+    if (dp[n] != -1)
+      return dp[n];
+
+    dp[n] = check(n - 1, dp) + check(n - 2, dp);
+
+    return dp[n];
+  }
+
   int climbStairs(int n) {
-    // TODO: write your logic here
-    return {};
+    // your earlier attempt
+
+    vector<int> dp(n + 1, -1);
+    dp[0] = 0;
+    dp[1] = 1;
+    dp[2] = 2;
+
+    check(n, dp);
+    return dp[n];
   }
 };
 
-// ============================ TEST HARNESS (no need to edit)
-// ============================
-static int g_pass = 0, g_total = 0;
+// 3. Tabulation: iterative table (bottom-up)
+class TabulationSolution {
+public:
+    int climbStairs(int n) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-template <class T> string show(const T &v);
-inline string show(const string &s) { return "\"" + s + "\""; }
-inline string show(const char *s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B> &p) {
-  return "(" + show(p.first) + ", " + show(p.second) + ")";
-}
-template <class T, class = decltype(begin(declval<const T &>()))>
-string showSeq(const T &v) {
-  string r = "[";
-  bool first = true;
-  for (const auto &x : v) {
-    if (!first)
-      r += ", ";
-    first = false;
-    r += show(x);
-  }
-  return r + "]";
-}
-template <class T> string show(const T &v) {
-  if constexpr (is_arithmetic_v<T>)
-    return to_string(v);
-  else
-    return showSeq(v);
-}
-template <class T> void normalize(T &) {}
-template <class T> void normalize(vector<T> &v) {
-  for (auto &x : v)
-    normalize(x);
-  sort(v.begin(), v.end());
-}
+// 4. SpaceOptimized: keep only the states still needed
+class SpaceOptimizedSolution {
+public:
+    int climbStairs(int n) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-  if (unordered) {
-    normalize(got);
-    normalize(expected);
-  }
-  ++g_total;
-  bool ok = (got == expected);
-  if (ok)
-    ++g_pass;
-  cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-  if (!ok)
-    cout << "   expected: " << show(expected) << "\n   got     : " << show(got)
-         << "\n";
-}
-inline void summary() {
-  cout << "\n" << g_pass << "/" << g_total << " tests passed\n";
-}
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
-int main() {
-  Solution sol;
+template <class Solution>
+void runTests() {
+    Solution sol;
   { // Test 1
     int n = 2;
     int expected = 2;
-    check<int>(1, sol.climbStairs(n), expected, false);
+    check<int>(1, sol.climbStairs(n), expected);
   }
   { // Test 2
     int n = 3;
     int expected = 3;
-    check<int>(2, sol.climbStairs(n), expected, false);
+    check<int>(2, sol.climbStairs(n), expected);
   }
   { // Test 3
     int n = 5;
     int expected = 8;
-    check<int>(3, sol.climbStairs(n), expected, false);
+    check<int>(3, sol.climbStairs(n), expected);
   }
-  summary();
-  return 0;
+}
+
+int main() {
+    cout << "--- Recursion ---\n";
+    runTests<RecursionSolution>();
+    cout << "--- Memoization ---\n";
+    runTests<MemoizationSolution>();
+    cout << "--- Tabulation ---\n";
+    runTests<TabulationSolution>();
+    cout << "--- SpaceOptimized ---\n";
+    runTests<SpaceOptimizedSolution>();
+    summary();
+    return 0;
 }

@@ -3,16 +3,27 @@
  * https://leetcode.com/problems/minimum-cost-for-tickets/
  * Topic: Dynamic Programming  >  Pattern: 1D DP — Linear Recurrence
  *
- * You travel on the given sorted days of the year. A 1-day, 7-day and 30-day pass cost
- * costs[0], costs[1], costs[2]. Return the minimum cost to cover all travel days.
+ * Problem:
+ *   You travel on the given sorted days of the year. A 1-day, 7-day and 30-day pass cost
+ *   costs[0], costs[1], costs[2]. Return the minimum cost to cover all travel days.
  *
- * Constraints: 1 <= days.length <= 365, days strictly increasing, costs.length == 3
+ * Example 1:
+ *   Input:  days = [1,4,6,7,8,20], costs = [2,7,15]
+ *   Output: 11
+ *
+ * Example 2:
+ *   Input:  days = [1,2,3,4,5,6,7,8,9,10,30,31], costs = [2,7,15]
+ *   Output: 17
+ *
+ * Constraints:
+ *   1 <= days.length <= 365, days strictly increasing, costs.length == 3
  */
 
 #include <bits/stdc++.h>
 using namespace std;
 
-class Solution {
+// 1. Recursion: plain recursion
+class RecursionSolution {
 public:
     int mincostTickets(vector<int>& days, vector<int>& costs) {
         // TODO: write your logic here
@@ -20,55 +31,62 @@ public:
     }
 };
 
+// 2. Memoization: recursion + cache (top-down)
+class MemoizationSolution {
+public:
+    int mincostTickets(vector<int>& days, vector<int>& costs) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
+// 3. Tabulation: iterative table (bottom-up)
+class TabulationSolution {
+public:
+    int mincostTickets(vector<int>& days, vector<int>& costs) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
+// 4. SpaceOptimized: keep only the states still needed
+class SpaceOptimizedSolution {
+public:
+    int mincostTickets(vector<int>& days, vector<int>& costs) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
-
-int main() {
+template <class Solution>
+void runTests() {
     Solution sol;
     {  // Test 1
         vector<int> days = {1,4,6,7,8,20};
         vector<int> costs = {2,7,15};
         int expected = 11;
-        check<int>(1, sol.mincostTickets(days, costs), expected, false);
+        check<int>(1, sol.mincostTickets(days, costs), expected);
     }
     {  // Test 2
         vector<int> days = {1,2,3,4,5,6,7,8,9,10,30,31};
         vector<int> costs = {2,7,15};
         int expected = 17;
-        check<int>(2, sol.mincostTickets(days, costs), expected, false);
+        check<int>(2, sol.mincostTickets(days, costs), expected);
     }
+}
+
+int main() {
+    cout << "--- Recursion ---\n";
+    runTests<RecursionSolution>();
+    cout << "--- Memoization ---\n";
+    runTests<MemoizationSolution>();
+    cout << "--- Tabulation ---\n";
+    runTests<TabulationSolution>();
+    cout << "--- SpaceOptimized ---\n";
+    runTests<SpaceOptimizedSolution>();
     summary();
     return 0;
 }

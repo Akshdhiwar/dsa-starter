@@ -3,12 +3,25 @@
  * https://leetcode.com/problems/word-subsets/
  * Topic: Hashing  >  Pattern: Frequency Counting
  *
- * A string b is a subset of string a if every letter in b occurs in a including
- * multiplicity. A string a from words1 is universal if for every string b in words2, b is
- * a subset of a. Return an array of all the universal strings in words1 in any order.
+ * Problem:
+ *   A string b is a subset of string a if every letter in b occurs in a including
+ *   multiplicity. A string a from words1 is universal if for every string b in words2, b is a
+ *   subset of a. Return an array of all the universal strings in words1 in any order.
  *
- * Constraints: 1 <= words1.length, words2.length <= 10^4, 1 <= words1[i].length,
- * words2[i].length <= 10
+ * Example 1:
+ *   Input:  words1 = ["amazon","apple","facebook","google","leetcode"], words2 = ["e","o"]
+ *   Output: ["facebook","google","leetcode"]
+ *
+ * Example 2:
+ *   Input:  words1 = ["amazon","apple","facebook","google","leetcode"], words2 = ["lc","eo"]
+ *   Output: ["leetcode"]
+ *
+ * Example 3:
+ *   Input:  words1 = ["acaac","cccbb","aacbb","caacc","bcbbb"], words2 = ["c","cc","b"]
+ *   Output: ["cccbb"]
+ *
+ * Constraints:
+ *   1 <= words1.length, words2.length <= 10^4, 1 <= words1[i].length, words2[i].length <= 10
  */
 
 #include <bits/stdc++.h>
@@ -22,40 +35,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;

@@ -3,10 +3,24 @@
  * https://leetcode.com/problems/excel-sheet-column-title/
  * Topic: Math & Number Theory  >  Pattern: Number Basics
  *
- * Given an integer columnNumber, return its corresponding column title as it appears in an
- * Excel sheet (1 -> A, 26 -> Z, 27 -> AA, 28 -> AB, ...).
+ * Problem:
+ *   Given an integer columnNumber, return its corresponding column title as it appears in an
+ *   Excel sheet (1 -> A, 26 -> Z, 27 -> AA, 28 -> AB, ...).
  *
- * Constraints: 1 <= columnNumber <= 2^31 - 1
+ * Example 1:
+ *   Input:  columnNumber = 1
+ *   Output: "A"
+ *
+ * Example 2:
+ *   Input:  columnNumber = 28
+ *   Output: "AB"
+ *
+ * Example 3:
+ *   Input:  columnNumber = 701
+ *   Output: "ZY"
+ *
+ * Constraints:
+ *   1 <= columnNumber <= 2^31 - 1
  */
 
 #include <bits/stdc++.h>
@@ -20,57 +34,25 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
     {  // Test 1
         int columnNumber = 1;
         string expected = "A";
-        check<string>(1, sol.convertToTitle(columnNumber), expected, false);
+        check<string>(1, sol.convertToTitle(columnNumber), expected);
     }
     {  // Test 2
         int columnNumber = 28;
         string expected = "AB";
-        check<string>(2, sol.convertToTitle(columnNumber), expected, false);
+        check<string>(2, sol.convertToTitle(columnNumber), expected);
     }
     {  // Test 3
         int columnNumber = 701;
         string expected = "ZY";
-        check<string>(3, sol.convertToTitle(columnNumber), expected, false);
+        check<string>(3, sol.convertToTitle(columnNumber), expected);
     }
     summary();
     return 0;

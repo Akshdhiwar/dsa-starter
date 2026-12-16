@@ -3,11 +3,24 @@
  * https://leetcode.com/problems/backspace-string-compare/
  * Topic: Two Pointers  >  Pattern: In-Place Read / Write Pointers
  *
- * Given two strings s and t, return true if they are equal when both are typed into empty
- * text editors. '#' means a backspace character (backspacing an empty text keeps it
- * empty).
+ * Problem:
+ *   Given two strings s and t, return true if they are equal when both are typed into empty
+ *   text editors. '#' means a backspace character (backspacing an empty text keeps it empty).
  *
- * Constraints: 1 <= s.length, t.length <= 200, lowercase letters and '#'.
+ * Example 1:
+ *   Input:  s = "ab#c", t = "ad#c"
+ *   Output: true
+ *
+ * Example 2:
+ *   Input:  s = "ab##", t = "c#d#"
+ *   Output: true
+ *
+ * Example 3:
+ *   Input:  s = "a#c", t = "b"
+ *   Output: false
+ *
+ * Constraints:
+ *   1 <= s.length, t.length <= 200, lowercase letters and '#'.
  */
 
 #include <bits/stdc++.h>
@@ -21,40 +34,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -62,19 +43,19 @@ int main() {
         string s = "ab#c";
         string t = "ad#c";
         bool expected = true;
-        check<bool>(1, sol.backspaceCompare(s, t), expected, false);
+        check<bool>(1, sol.backspaceCompare(s, t), expected);
     }
     {  // Test 2
         string s = "ab##";
         string t = "c#d#";
         bool expected = true;
-        check<bool>(2, sol.backspaceCompare(s, t), expected, false);
+        check<bool>(2, sol.backspaceCompare(s, t), expected);
     }
     {  // Test 3
         string s = "a#c";
         string t = "b";
         bool expected = false;
-        check<bool>(3, sol.backspaceCompare(s, t), expected, false);
+        check<bool>(3, sol.backspaceCompare(s, t), expected);
     }
     summary();
     return 0;

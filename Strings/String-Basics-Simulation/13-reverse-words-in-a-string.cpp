@@ -3,10 +3,24 @@
  * https://leetcode.com/problems/reverse-words-in-a-string/
  * Topic: Strings  >  Pattern: String Basics & Simulation
  *
- * Return a string of the words in s in reverse order, joined by a single space, with no
- * leading, trailing or multiple spaces. Words are separated by one or more spaces.
+ * Problem:
+ *   Return a string of the words in s in reverse order, joined by a single space, with no
+ *   leading, trailing or multiple spaces. Words are separated by one or more spaces.
  *
- * Constraints: 1 <= s.length <= 10^4, s contains at least one word.
+ * Example 1:
+ *   Input:  s = "the sky is blue"
+ *   Output: "blue is sky the"
+ *
+ * Example 2:
+ *   Input:  s = "  hello world  "
+ *   Output: "world hello"
+ *
+ * Example 3:
+ *   Input:  s = "a good   example"
+ *   Output: "example good a"
+ *
+ * Constraints:
+ *   1 <= s.length <= 10^4, s contains at least one word.
  */
 
 #include <bits/stdc++.h>
@@ -20,57 +34,25 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
     {  // Test 1
         string s = "the sky is blue";
         string expected = "blue is sky the";
-        check<string>(1, sol.reverseWords(s), expected, false);
+        check<string>(1, sol.reverseWords(s), expected);
     }
     {  // Test 2
         string s = "  hello world  ";
         string expected = "world hello";
-        check<string>(2, sol.reverseWords(s), expected, false);
+        check<string>(2, sol.reverseWords(s), expected);
     }
     {  // Test 3
         string s = "a good   example";
         string expected = "example good a";
-        check<string>(3, sol.reverseWords(s), expected, false);
+        check<string>(3, sol.reverseWords(s), expected);
     }
     summary();
     return 0;

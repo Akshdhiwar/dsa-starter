@@ -3,11 +3,25 @@
  * https://leetcode.com/problems/find-lucky-integer-in-an-array/
  * Topic: Hashing  >  Pattern: Frequency Counting
  *
- * Given an array of integers arr, a lucky integer is an integer whose frequency in the
- * array equals its value. Return the largest lucky integer in the array. If there is no
- * lucky integer return -1.
+ * Problem:
+ *   Given an array of integers arr, a lucky integer is an integer whose frequency in the array
+ *   equals its value. Return the largest lucky integer in the array. If there is no lucky
+ *   integer return -1.
  *
- * Constraints: 1 <= arr.length <= 500, 1 <= arr[i] <= 500
+ * Example 1:
+ *   Input:  arr = [2,2,3,4]
+ *   Output: 2
+ *
+ * Example 2:
+ *   Input:  arr = [1,2,2,3,3,3]
+ *   Output: 3
+ *
+ * Example 3:
+ *   Input:  arr = [2,2,2,3,3]
+ *   Output: -1
+ *
+ * Constraints:
+ *   1 <= arr.length <= 500, 1 <= arr[i] <= 500
  */
 
 #include <bits/stdc++.h>
@@ -21,57 +35,25 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
     {  // Test 1
         vector<int> arr = {2,2,3,4};
         int expected = 2;
-        check<int>(1, sol.findLucky(arr), expected, false);
+        check<int>(1, sol.findLucky(arr), expected);
     }
     {  // Test 2
         vector<int> arr = {1,2,2,3,3,3};
         int expected = 3;
-        check<int>(2, sol.findLucky(arr), expected, false);
+        check<int>(2, sol.findLucky(arr), expected);
     }
     {  // Test 3
         vector<int> arr = {2,2,2,3,3};
         int expected = -1;
-        check<int>(3, sol.findLucky(arr), expected, false);
+        check<int>(3, sol.findLucky(arr), expected);
     }
     summary();
     return 0;

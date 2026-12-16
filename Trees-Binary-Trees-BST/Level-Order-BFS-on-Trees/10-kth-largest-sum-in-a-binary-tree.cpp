@@ -3,11 +3,24 @@
  * https://leetcode.com/problems/kth-largest-sum-in-a-binary-tree/
  * Topic: Trees / Binary Trees / BST  >  Pattern: Level Order / BFS on Trees
  *
- * Return the kth largest level sum in the tree (not necessarily distinct), or -1 if the
- * tree has fewer than k levels. A level sum is the sum of the values of nodes on the same
- * level.
+ * Problem:
+ *   Return the kth largest level sum in the tree (not necessarily distinct), or -1 if the tree
+ *   has fewer than k levels. A level sum is the sum of the values of nodes on the same level.
  *
- * Constraints: 2 <= number of nodes <= 10^5, 1 <= Node.val <= 10^6, 1 <= k <= n
+ * Example 1:
+ *   Input:  root = vector<int>[5,8,9,2,1,3,7,4,6], k = 2
+ *   Output: 13
+ *
+ * Example 2:
+ *   Input:  root = vector<int>[1,2,null,3], k = 1
+ *   Output: 3
+ *
+ * Example 3:
+ *   Input:  root = vector<int>[1,2,null,3], k = 4
+ *   Output: -1
+ *
+ * Constraints:
+ *   2 <= number of nodes <= 10^5, 1 <= Node.val <= 10^6, 1 <= k <= n
  */
 
 #include <bits/stdc++.h>
@@ -24,32 +37,8 @@ struct TreeNode {
     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
 };
 
-const int N = INT_MIN;  // null marker for buildTree
-// Build a tree from LeetCode level-order array, e.g. {1, 2, 3, N, 4}
-TreeNode* buildTree(const vector<int>& a) {
-    if (a.empty() || a[0] == N) return nullptr;
-    TreeNode* root = new TreeNode(a[0]);
-    queue<TreeNode*> q; q.push(root);
-    size_t i = 1;
-    while (!q.empty() && i < a.size()) {
-        TreeNode* cur = q.front(); q.pop();
-        if (i < a.size() && a[i] != N) { cur->left = new TreeNode(a[i]); q.push(cur->left); }
-        ++i;
-        if (i < a.size() && a[i] != N) { cur->right = new TreeNode(a[i]); q.push(cur->right); }
-        ++i;
-    }
-    return root;
-}
-vector<int> treeToVec(TreeNode* root) {
-    vector<int> r; queue<TreeNode*> q; q.push(root);
-    while (!q.empty()) {
-        TreeNode* c = q.front(); q.pop();
-        if (!c) { r.push_back(N); continue; }
-        r.push_back(c->val); q.push(c->left); q.push(c->right);
-    }
-    while (!r.empty() && r.back() == N) r.pop_back();
-    return r;
-}
+
+
 TreeNode* findNode(TreeNode* root, int v) {
     if (!root) return nullptr;
     if (root->val == v) return root;
@@ -65,40 +54,9 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
+#include "../../_include/tree.h"
 
 int main() {
     Solution sol;
@@ -106,19 +64,19 @@ int main() {
         TreeNode* root = buildTree(vector<int>{5,8,9,2,1,3,7,4,6});
         int k = 2;
         long long expected = 13LL;
-        check<long long>(1, sol.kthLargestLevelSum(root, k), expected, false);
+        check<long long>(1, sol.kthLargestLevelSum(root, k), expected);
     }
     {  // Test 2
         TreeNode* root = buildTree(vector<int>{1,2,N,3});
         int k = 1;
         long long expected = 3LL;
-        check<long long>(2, sol.kthLargestLevelSum(root, k), expected, false);
+        check<long long>(2, sol.kthLargestLevelSum(root, k), expected);
     }
     {  // Test 3
         TreeNode* root = buildTree(vector<int>{1,2,N,3});
         int k = 4;
         long long expected = -1LL;
-        check<long long>(3, sol.kthLargestLevelSum(root, k), expected, false);
+        check<long long>(3, sol.kthLargestLevelSum(root, k), expected);
     }
     summary();
     return 0;

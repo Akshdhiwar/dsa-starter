@@ -3,11 +3,25 @@
  * https://leetcode.com/problems/even-odd-tree/
  * Topic: Trees / Binary Trees / BST  >  Pattern: Level Order / BFS on Trees
  *
- * A tree is Even-Odd if at even-indexed levels all values are odd and strictly increasing
- * left to right, and at odd-indexed levels all values are even and strictly decreasing
- * left to right. Return true if the tree is Even-Odd.
+ * Problem:
+ *   A tree is Even-Odd if at even-indexed levels all values are odd and strictly increasing
+ *   left to right, and at odd-indexed levels all values are even and strictly decreasing left
+ *   to right. Return true if the tree is Even-Odd.
  *
- * Constraints: 1 <= number of nodes <= 10^5, 1 <= Node.val <= 10^6
+ * Example 1:
+ *   Input:  root = vector<int>[1,10,4,3,null,7,9,12,8,6,null,null,2]
+ *   Output: true
+ *
+ * Example 2:
+ *   Input:  root = vector<int>[5,4,2,3,3,7]
+ *   Output: false
+ *
+ * Example 3:
+ *   Input:  root = vector<int>[5,9,1,3,5,7]
+ *   Output: false
+ *
+ * Constraints:
+ *   1 <= number of nodes <= 10^5, 1 <= Node.val <= 10^6
  */
 
 #include <bits/stdc++.h>
@@ -24,32 +38,8 @@ struct TreeNode {
     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
 };
 
-const int N = INT_MIN;  // null marker for buildTree
-// Build a tree from LeetCode level-order array, e.g. {1, 2, 3, N, 4}
-TreeNode* buildTree(const vector<int>& a) {
-    if (a.empty() || a[0] == N) return nullptr;
-    TreeNode* root = new TreeNode(a[0]);
-    queue<TreeNode*> q; q.push(root);
-    size_t i = 1;
-    while (!q.empty() && i < a.size()) {
-        TreeNode* cur = q.front(); q.pop();
-        if (i < a.size() && a[i] != N) { cur->left = new TreeNode(a[i]); q.push(cur->left); }
-        ++i;
-        if (i < a.size() && a[i] != N) { cur->right = new TreeNode(a[i]); q.push(cur->right); }
-        ++i;
-    }
-    return root;
-}
-vector<int> treeToVec(TreeNode* root) {
-    vector<int> r; queue<TreeNode*> q; q.push(root);
-    while (!q.empty()) {
-        TreeNode* c = q.front(); q.pop();
-        if (!c) { r.push_back(N); continue; }
-        r.push_back(c->val); q.push(c->left); q.push(c->right);
-    }
-    while (!r.empty() && r.back() == N) r.pop_back();
-    return r;
-}
+
+
 TreeNode* findNode(TreeNode* root, int v) {
     if (!root) return nullptr;
     if (root->val == v) return root;
@@ -65,57 +55,26 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
+#include "../../_include/tree.h"
 
 int main() {
     Solution sol;
     {  // Test 1
         TreeNode* root = buildTree(vector<int>{1,10,4,3,N,7,9,12,8,6,N,N,2});
         bool expected = true;
-        check<bool>(1, sol.isEvenOddTree(root), expected, false);
+        check<bool>(1, sol.isEvenOddTree(root), expected);
     }
     {  // Test 2
         TreeNode* root = buildTree(vector<int>{5,4,2,3,3,7});
         bool expected = false;
-        check<bool>(2, sol.isEvenOddTree(root), expected, false);
+        check<bool>(2, sol.isEvenOddTree(root), expected);
     }
     {  // Test 3
         TreeNode* root = buildTree(vector<int>{5,9,1,3,5,7});
         bool expected = false;
-        check<bool>(3, sol.isEvenOddTree(root), expected, false);
+        check<bool>(3, sol.isEvenOddTree(root), expected);
     }
     summary();
     return 0;

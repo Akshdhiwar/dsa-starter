@@ -3,11 +3,21 @@
  * https://leetcode.com/problems/time-needed-to-buy-tickets/
  * Topic: Arrays  >  Pattern: Basic Traversal & Simulation
  *
- * People stand in a line; tickets[i] is how many tickets person i wants. Buying one ticket
- * takes 1 second and the person then goes to the back of the line if they still need more.
- * Return the time taken for person k to finish buying.
+ * Problem:
+ *   People stand in a line; tickets[i] is how many tickets person i wants. Buying one ticket
+ *   takes 1 second and the person then goes to the back of the line if they still need more.
+ *   Return the time taken for person k to finish buying.
  *
- * Constraints: n == tickets.length, 1 <= n <= 100, 1 <= tickets[i] <= 100, 0 <= k < n
+ * Example 1:
+ *   Input:  tickets = [2,3,2], k = 2
+ *   Output: 6
+ *
+ * Example 2:
+ *   Input:  tickets = [5,1,1,1], k = 0
+ *   Output: 8
+ *
+ * Constraints:
+ *   n == tickets.length, 1 <= n <= 100, 1 <= tickets[i] <= 100, 0 <= k < n
  */
 
 #include <bits/stdc++.h>
@@ -21,40 +31,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -62,13 +40,13 @@ int main() {
         vector<int> tickets = {2,3,2};
         int k = 2;
         int expected = 6;
-        check<int>(1, sol.timeRequiredToBuy(tickets, k), expected, false);
+        check<int>(1, sol.timeRequiredToBuy(tickets, k), expected);
     }
     {  // Test 2
         vector<int> tickets = {5,1,1,1};
         int k = 0;
         int expected = 8;
-        check<int>(2, sol.timeRequiredToBuy(tickets, k), expected, false);
+        check<int>(2, sol.timeRequiredToBuy(tickets, k), expected);
     }
     summary();
     return 0;

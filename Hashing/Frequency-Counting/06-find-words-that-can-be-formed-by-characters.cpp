@@ -3,11 +3,21 @@
  * https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/
  * Topic: Hashing  >  Pattern: Frequency Counting
  *
- * You are given an array of strings words and a string chars. A string is good if it can
- * be formed by characters from chars (each character can only be used once). Return the
- * sum of lengths of all good strings in words.
+ * Problem:
+ *   You are given an array of strings words and a string chars. A string is good if it can be
+ *   formed by characters from chars (each character can only be used once). Return the sum of
+ *   lengths of all good strings in words.
  *
- * Constraints: 1 <= words.length <= 1000, 1 <= words[i].length, chars.length <= 100
+ * Example 1:
+ *   Input:  words = ["cat","bt","hat","tree"], chars = "atach"
+ *   Output: 6
+ *
+ * Example 2:
+ *   Input:  words = ["hello","world","leetcode"], chars = "welldonehoneyr"
+ *   Output: 10
+ *
+ * Constraints:
+ *   1 <= words.length <= 1000, 1 <= words[i].length, chars.length <= 100
  */
 
 #include <bits/stdc++.h>
@@ -21,40 +31,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -62,13 +40,13 @@ int main() {
         vector<string> words = {"cat","bt","hat","tree"};
         string chars = "atach";
         int expected = 6;
-        check<int>(1, sol.countCharacters(words, chars), expected, false);
+        check<int>(1, sol.countCharacters(words, chars), expected);
     }
     {  // Test 2
         vector<string> words = {"hello","world","leetcode"};
         string chars = "welldonehoneyr";
         int expected = 10;
-        check<int>(2, sol.countCharacters(words, chars), expected, false);
+        check<int>(2, sol.countCharacters(words, chars), expected);
     }
     summary();
     return 0;

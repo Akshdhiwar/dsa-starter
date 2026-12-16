@@ -3,12 +3,22 @@
  * https://leetcode.com/problems/number-of-flowers-in-full-bloom/
  * Topic: Heaps / Priority Queues  >  Pattern: Heap Optimization (Selection by Score)
  *
- * flowers[i] = [start_i, end_i] means the i-th flower is in full bloom from start_i to
- * end_i (inclusive). people[i] is the time the i-th person arrives. Return an array answer
- * where answer[i] is the number of flowers in full bloom when the i-th person arrives.
+ * Problem:
+ *   flowers[i] = [start_i, end_i] means the i-th flower is in full bloom from start_i to end_i
+ *   (inclusive). people[i] is the time the i-th person arrives. Return an array answer where
+ *   answer[i] is the number of flowers in full bloom when the i-th person arrives.
  *
- * Constraints: 1 <= flowers.length <= 5*10^4, 1 <= start_i <= end_i <= 10^9, 1 <=
- * people.length <= 5*10^4, 1 <= people[i] <= 10^9
+ * Example 1:
+ *   Input:  flowers = [[1,6],[3,7],[9,12],[4,13]], people = [2,3,7,11]
+ *   Output: [1,2,2,2]
+ *
+ * Example 2:
+ *   Input:  flowers = [[1,10],[3,3]], people = [3,3,2]
+ *   Output: [2,2,1]
+ *
+ * Constraints:
+ *   1 <= flowers.length <= 5*10^4, 1 <= start_i <= end_i <= 10^9, 1 <= people.length <=
+ *   5*10^4, 1 <= people[i] <= 10^9
  */
 
 #include <bits/stdc++.h>
@@ -22,40 +32,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -63,13 +41,13 @@ int main() {
         vector<vector<int>> flowers = {{1,6},{3,7},{9,12},{4,13}};
         vector<int> people = {2,3,7,11};
         vector<int> expected = {1,2,2,2};
-        check<vector<int>>(1, sol.fullBloomFlowers(flowers, people), expected, false);
+        check<vector<int>>(1, sol.fullBloomFlowers(flowers, people), expected);
     }
     {  // Test 2
         vector<vector<int>> flowers = {{1,10},{3,3}};
         vector<int> people = {3,3,2};
         vector<int> expected = {2,2,1};
-        check<vector<int>>(2, sol.fullBloomFlowers(flowers, people), expected, false);
+        check<vector<int>>(2, sol.fullBloomFlowers(flowers, people), expected);
     }
     summary();
     return 0;

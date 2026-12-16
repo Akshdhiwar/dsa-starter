@@ -3,12 +3,25 @@
  * https://leetcode.com/problems/convert-1d-array-into-2d-array/
  * Topic: Matrix  >  Pattern: Matrix Traversal & Simulation
  *
- * Given a 0-indexed 1D array original and two integers m and n, create an m x n 2D array
- * using the elements of original in row-major order. Return the 2D array, or an empty 2D
- * array if it is impossible (original.length != m * n).
+ * Problem:
+ *   Given a 0-indexed 1D array original and two integers m and n, create an m x n 2D array
+ *   using the elements of original in row-major order. Return the 2D array, or an empty 2D
+ *   array if it is impossible (original.length != m * n).
  *
- * Constraints: 1 <= original.length <= 5*10^4, 1 <= original[i] <= 10^5, 1 <= m, n <=
- * 4*10^4
+ * Example 1:
+ *   Input:  original = [1,2,3,4], m = 2, n = 2
+ *   Output: [[1,2],[3,4]]
+ *
+ * Example 2:
+ *   Input:  original = [1,2,3], m = 1, n = 3
+ *   Output: [[1,2,3]]
+ *
+ * Example 3:
+ *   Input:  original = [1,2], m = 1, n = 1
+ *   Output: []
+ *
+ * Constraints:
+ *   1 <= original.length <= 5*10^4, 1 <= original[i] <= 10^5, 1 <= m, n <= 4*10^4
  */
 
 #include <bits/stdc++.h>
@@ -22,40 +35,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -64,21 +45,21 @@ int main() {
         int m = 2;
         int n = 2;
         vector<vector<int>> expected = {{1,2},{3,4}};
-        check<vector<vector<int>>>(1, sol.construct2DArray(original, m, n), expected, false);
+        check<vector<vector<int>>>(1, sol.construct2DArray(original, m, n), expected);
     }
     {  // Test 2
         vector<int> original = {1,2,3};
         int m = 1;
         int n = 3;
         vector<vector<int>> expected = {{1,2,3}};
-        check<vector<vector<int>>>(2, sol.construct2DArray(original, m, n), expected, false);
+        check<vector<vector<int>>>(2, sol.construct2DArray(original, m, n), expected);
     }
     {  // Test 3
         vector<int> original = {1,2};
         int m = 1;
         int n = 1;
         vector<vector<int>> expected = {};
-        check<vector<vector<int>>>(3, sol.construct2DArray(original, m, n), expected, false);
+        check<vector<vector<int>>>(3, sol.construct2DArray(original, m, n), expected);
     }
     summary();
     return 0;

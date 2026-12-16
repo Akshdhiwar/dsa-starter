@@ -3,11 +3,29 @@
  * https://leetcode.com/problems/compare-version-numbers/
  * Topic: Strings  >  Pattern: String Parsing & Formatting
  *
- * Compare two version strings made of dot-separated revisions (compare integer values,
- * missing revisions count as 0). Return -1 if version1 < version2, 1 if version1 >
- * version2, otherwise 0.
+ * Problem:
+ *   Compare two version strings made of dot-separated revisions (compare integer values,
+ *   missing revisions count as 0). Return -1 if version1 < version2, 1 if version1 > version2,
+ *   otherwise 0.
  *
- * Constraints: 1 <= version.length <= 500
+ * Example 1:
+ *   Input:  version1 = "1.2", version2 = "1.10"
+ *   Output: -1
+ *
+ * Example 2:
+ *   Input:  version1 = "1.01", version2 = "1.001"
+ *   Output: 0
+ *
+ * Example 3:
+ *   Input:  version1 = "1.0", version2 = "1.0.0.0"
+ *   Output: 0
+ *
+ * Example 4:
+ *   Input:  version1 = "1.1", version2 = "1.0"
+ *   Output: 1
+ *
+ * Constraints:
+ *   1 <= version.length <= 500
  */
 
 #include <bits/stdc++.h>
@@ -21,40 +39,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -62,25 +48,25 @@ int main() {
         string version1 = "1.2";
         string version2 = "1.10";
         int expected = -1;
-        check<int>(1, sol.compareVersion(version1, version2), expected, false);
+        check<int>(1, sol.compareVersion(version1, version2), expected);
     }
     {  // Test 2
         string version1 = "1.01";
         string version2 = "1.001";
         int expected = 0;
-        check<int>(2, sol.compareVersion(version1, version2), expected, false);
+        check<int>(2, sol.compareVersion(version1, version2), expected);
     }
     {  // Test 3
         string version1 = "1.0";
         string version2 = "1.0.0.0";
         int expected = 0;
-        check<int>(3, sol.compareVersion(version1, version2), expected, false);
+        check<int>(3, sol.compareVersion(version1, version2), expected);
     }
     {  // Test 4
         string version1 = "1.1";
         string version2 = "1.0";
         int expected = 1;
-        check<int>(4, sol.compareVersion(version1, version2), expected, false);
+        check<int>(4, sol.compareVersion(version1, version2), expected);
     }
     summary();
     return 0;

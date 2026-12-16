@@ -3,10 +3,20 @@
  * https://leetcode.com/problems/sequential-digits/
  * Topic: Math & Number Theory  >  Pattern: Digits, Sequences & Simulation
  *
- * An integer has sequential digits if each digit is one more than the previous digit.
- * Return a sorted list of all such integers in the range [low, high].
+ * Problem:
+ *   An integer has sequential digits if each digit is one more than the previous digit. Return
+ *   a sorted list of all such integers in the range [low, high].
  *
- * Constraints: 10 <= low <= high <= 10^9
+ * Example 1:
+ *   Input:  low = 100, high = 300
+ *   Output: [123,234]
+ *
+ * Example 2:
+ *   Input:  low = 1000, high = 13000
+ *   Output: [1234,2345,3456,4567,5678,6789,12345]
+ *
+ * Constraints:
+ *   10 <= low <= high <= 10^9
  */
 
 #include <bits/stdc++.h>
@@ -20,40 +30,8 @@ public:
     }
 };
 
-
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
-
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
-
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
-
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
 int main() {
     Solution sol;
@@ -61,13 +39,13 @@ int main() {
         int low = 100;
         int high = 300;
         vector<int> expected = {123,234};
-        check<vector<int>>(1, sol.sequentialDigits(low, high), expected, false);
+        check<vector<int>>(1, sol.sequentialDigits(low, high), expected);
     }
     {  // Test 2
         int low = 1000;
         int high = 13000;
         vector<int> expected = {1234,2345,3456,4567,5678,6789,12345};
-        check<vector<int>>(2, sol.sequentialDigits(low, high), expected, false);
+        check<vector<int>>(2, sol.sequentialDigits(low, high), expected);
     }
     summary();
     return 0;

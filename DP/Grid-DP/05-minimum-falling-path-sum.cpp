@@ -3,17 +3,28 @@
  * https://leetcode.com/problems/minimum-falling-path-sum/
  * Topic: Dynamic Programming  >  Pattern: Grid DP
  *
- * Given an n x n matrix, return the minimum sum of any falling path. A falling path starts
- * at any element in the first row and moves to the element directly below or diagonally
- * left/right in the next row.
+ * Problem:
+ *   Given an n x n matrix, return the minimum sum of any falling path. A falling path starts
+ *   at any element in the first row and moves to the element directly below or diagonally
+ *   left/right in the next row.
  *
- * Constraints: 1 <= n <= 100, -100 <= matrix[i][j] <= 100
+ * Example 1:
+ *   Input:  matrix = [[2,1,3],[6,5,4],[7,8,9]]
+ *   Output: 13
+ *
+ * Example 2:
+ *   Input:  matrix = [[-19,57],[-40,-5]]
+ *   Output: -59
+ *
+ * Constraints:
+ *   1 <= n <= 100, -100 <= matrix[i][j] <= 100
  */
 
 #include <bits/stdc++.h>
 using namespace std;
 
-class Solution {
+// 1. Recursion: plain recursion
+class RecursionSolution {
 public:
     int minFallingPathSum(vector<vector<int>>& matrix) {
         // TODO: write your logic here
@@ -21,53 +32,60 @@ public:
     }
 };
 
+// 2. Memoization: recursion + cache (top-down)
+class MemoizationSolution {
+public:
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-// ============================ TEST HARNESS (no need to edit) ============================
-static int g_pass = 0, g_total = 0;
+// 3. Tabulation: iterative table (bottom-up)
+class TabulationSolution {
+public:
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-template <class T> string show(const T& v);
-inline string show(const string& s) { return "\"" + s + "\""; }
-inline string show(const char* s) { return string("\"") + s + "\""; }
-inline string show(char c) { return string("'") + c + "'"; }
-inline string show(bool b) { return b ? "true" : "false"; }
-template <class A, class B> string show(const pair<A, B>& p) { return "(" + show(p.first) + ", " + show(p.second) + ")"; }
-template <class T, class = decltype(begin(declval<const T&>()))>
-string showSeq(const T& v) {
-    string r = "[";
-    bool first = true;
-    for (const auto& x : v) { if (!first) r += ", "; first = false; r += show(x); }
-    return r + "]";
-}
-template <class T> typename enable_if<is_arithmetic<T>::value, string>::type showImpl(const T& v) { return to_string(v); }
-template <class T> typename enable_if<!is_arithmetic<T>::value, string>::type showImpl(const T& v) { return showSeq(v); }
-template <class T> string show(const T& v) { return showImpl(v); }
-template <class T> void normalize(T&) {}
-template <class T> void normalize(vector<T>& v) { for (auto& x : v) normalize(x); sort(v.begin(), v.end()); }
+// 4. SpaceOptimized: keep only the states still needed
+class SpaceOptimizedSolution {
+public:
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        // TODO: write your logic here
+        return {};
+    }
+};
 
-template <class T>
-void check(int id, T got, T expected, bool unordered = false) {
-    if (unordered) { normalize(got); normalize(expected); }
-    ++g_total;
-    bool ok = (got == expected);
-    if (ok) ++g_pass;
-    cout << "Test " << id << ": " << (ok ? "PASS" : "FAIL") << "\n";
-    if (!ok) cout << "   expected: " << show(expected) << "\n   got     : " << show(got) << "\n";
-}
-inline void summary() { cout << "\n" << g_pass << "/" << g_total << " tests passed\n"; }
+// ---------------- Test cases ----------------
+#include "../../_include/harness.h"
 
-
-int main() {
+template <class Solution>
+void runTests() {
     Solution sol;
     {  // Test 1
         vector<vector<int>> matrix = {{2,1,3},{6,5,4},{7,8,9}};
         int expected = 13;
-        check<int>(1, sol.minFallingPathSum(matrix), expected, false);
+        check<int>(1, sol.minFallingPathSum(matrix), expected);
     }
     {  // Test 2
         vector<vector<int>> matrix = {{-19,57},{-40,-5}};
         int expected = -59;
-        check<int>(2, sol.minFallingPathSum(matrix), expected, false);
+        check<int>(2, sol.minFallingPathSum(matrix), expected);
     }
+}
+
+int main() {
+    cout << "--- Recursion ---\n";
+    runTests<RecursionSolution>();
+    cout << "--- Memoization ---\n";
+    runTests<MemoizationSolution>();
+    cout << "--- Tabulation ---\n";
+    runTests<TabulationSolution>();
+    cout << "--- SpaceOptimized ---\n";
+    runTests<SpaceOptimizedSolution>();
     summary();
     return 0;
 }
