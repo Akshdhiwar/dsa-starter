@@ -2,6 +2,8 @@
 
 C++ solutions and notes for data structures and algorithms practice, organised by topic.
 
+For a practice order to use alongside these C++ notes, see the [DSA Interview Master Sheet](https://dsa-interview-master-sheet.pages.dev/problems/). It groups 835 LeetCode problems into 119 patterns across 20 topics and starts each pattern with easier problems.
+
 ## Topics
 
 - Arrays
